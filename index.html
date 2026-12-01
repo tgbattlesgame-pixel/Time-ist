@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IST Live Clock</title>
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #080b16;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+.clock {
+  text-align: center;
+  background: #151c30;
+  padding: 40px 30px;
+  border-radius: 22px;
+  box-shadow: 0 0 30px #1675ff44;
+}
+h1 { color: #52a5ff; }
+#time {
+  font-size: 48px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+#date { color: #aaa; margin-top: 15px; }
+.label { color: #52a5ff; }
+</style>
+</head>
+<body>
+
+<div class="clock">
+  <h1>🇮🇳 INDIA CLOCK</h1>
+  <div id="time">00:00:00</div>
+  <div id="date"></div>
+  <p class="label">INDIAN STANDARD TIME (IST)</p>
+  <small>UTC +05:30</small>
+</div>
+
+<script>
+function updateClock() {
+  const now = new Date();
+
+  document.getElementById("time").textContent =
+    now.toLocaleTimeString("en-IN", {
+      timeZone: "Asia/Kolkata",
+      hour12: true,
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit"
+    });
+
+  document.getElementById("date").textContent =
+    now.toLocaleDateString("en-IN", {
+      timeZone: "Asia/Kolkata",
+      weekday: "long",
+      day: "2-digit",
+      month: "long",
+      year: "numeric"
+    });
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+</script>
+
+</body>
+</html>
