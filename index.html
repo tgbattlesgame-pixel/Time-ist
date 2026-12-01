@@ -1,74 +1,90 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>IST Live Clock</title>
-<style>
-body {
-  margin: 0;
-  height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: #080b16;
-  color: white;
-  font-family: Arial, sans-serif;
-}
-.clock {
-  text-align: center;
-  background: #151c30;
-  padding: 40px 30px;
-  border-radius: 22px;
-  box-shadow: 0 0 30px #1675ff44;
-}
-h1 { color: #52a5ff; }
-#time {
-  font-size: 48px;
-  font-weight: bold;
-  letter-spacing: 2px;
-}
-#date { color: #aaa; margin-top: 15px; }
-.label { color: #52a5ff; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080914">
+  <title>NEONVERSE | Explore The Unknown</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
 
-<div class="clock">
-  <h1>🇮🇳 INDIA CLOCK</h1>
-  <div id="time">00:00:00</div>
-  <div id="date"></div>
-  <p class="label">INDIAN STANDARD TIME (IST)</p>
-  <small>UTC +05:30</small>
-</div>
+<header class="navbar">
+  <a href="#" class="logo">✦ NEONVERSE</a>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#features">Features</a>
+    <a href="#random">Random</a>
+  </nav>
+</header>
 
-<script>
-function updateClock() {
-  const now = new Date();
+<main>
+<section class="hero" id="home">
+  <div class="tag">WELCOME TO THE FUTURE</div>
+  <h1>EXPLORE THE<br><span>UNKNOWN.</span></h1>
+  <p>A digital universe full of creativity, technology,
+  experiments and endless possibilities.</p>
+  <a href="#features" class="btn">EXPLORE NOW ↗</a>
 
-  document.getElementById("time").textContent =
-    now.toLocaleTimeString("en-IN", {
-      timeZone: "Asia/Kolkata",
-      hour12: true,
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit"
-    });
+  <div class="clock-box">
+    <div id="clock">00:00:00</div>
+    <small>INDIAN STANDARD TIME · IST</small>
+  </div>
+</section>
 
-  document.getElementById("date").textContent =
-    now.toLocaleDateString("en-IN", {
-      timeZone: "Asia/Kolkata",
-      weekday: "long",
-      day: "2-digit",
-      month: "long",
-      year: "numeric"
-    });
-}
+<section id="features">
+  <h2>✦ Discover More</h2>
+  <div class="grid">
+    <article class="card">
+      <div class="icon">🚀</div>
+      <h3>Innovation</h3>
+      <p>Explore futuristic ideas and discover new possibilities.</p>
+    </article>
+    <article class="card">
+      <div class="icon">🎮</div>
+      <h3>Gaming Zone</h3>
+      <p>Enter a world of imagination, games and entertainment.</p>
+    </article>
+    <article class="card">
+      <div class="icon">🤖</div>
+      <h3>Artificial Intelligence</h3>
+      <p>Discover the amazing world of intelligent technology.</p>
+    </article>
+    <article class="card">
+      <div class="icon">🌌</div>
+      <h3>Universe</h3>
+      <p>Explore stars, space and mysteries beyond.</p>
+    </article>
+  </div>
+</section>
 
-updateClock();
-setInterval(updateClock, 1000);
-</script>
+<section id="random">
+  <h2>🎲 Random Idea Generator</h2>
+  <div class="generator">
+    <h3>Feeling Bored?</h3>
+    <p>Generate a random idea!</p>
+    <div id="result">Click below to discover something ✨</div>
+    <button class="btn" id="generateBtn">GENERATE IDEA ✨</button>
+  </div>
+</section>
+
+<section id="motivation">
+  <h2>💫 Daily Motivation</h2>
+  <div class="card quote-card">
+    <p id="quote">"Your future is created by what you do today."</p>
+    <button class="btn" id="quoteBtn">NEW QUOTE</button>
+  </div>
+</section>
+</main>
+
+<footer>
+  <a href="#" class="logo">✦ NEONVERSE</a>
+  <p>Made with creativity and imagination.</p>
+  <small>© 2026 NEONVERSE. All rights reserved.</small>
+</footer>
 
 </body>
 </html>
